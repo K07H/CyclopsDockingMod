@@ -5,7 +5,7 @@ using UWE;
 
 namespace CyclopsDockingMod.Fixers
 {
-	public static class BuilderFixer
+    public static class BuilderFixer
     {
         public const string BaseConnectorL = "BaseConnectorLc";
 
@@ -60,79 +60,79 @@ namespace CyclopsDockingMod.Fixers
         private static readonly MethodInfo _CreatePowerPreviewAsync = typeof(Builder).GetMethod("CreatePowerPreviewAsync", BindingFlags.Static | BindingFlags.NonPublic);
 
         public static bool CreateGhost_Prefix(ref bool __result)
-		{
-			if (BuilderFixer._ghostModel.GetValue(null) != null || !uGUI_BuilderMenuFixer.SelectedDocking)
-				return true;
-			BuilderFixer.BaseConnector = true;
-			GameObject gameObject = (GameObject)BuilderFixer._prefab.GetValue(null);
-			Constructable component = gameObject.GetComponent<Constructable>();
-			ConstructableBase component2 = gameObject.GetComponent<ConstructableBase>();
-			BuilderFixer._constructableTechType.SetValue(null, component.techType);
-			BuilderFixer._placeMinDistance.SetValue(null, component.placeMinDistance);
-			BuilderFixer._placeMaxDistance.SetValue(null, component.placeMaxDistance);
-			BuilderFixer._placeDefaultDistance.SetValue(null, component.placeDefaultDistance);
-			BuilderFixer._allowedSurfaceTypes.SetValue(null, component.allowedSurfaceTypes);
-			BuilderFixer._forceUpright.SetValue(null, component.forceUpright);
-			BuilderFixer._allowedInSub.SetValue(null, component.allowedInSub);
-			BuilderFixer._allowedInBase.SetValue(null, component.allowedInBase);
-			BuilderFixer._allowedOutside.SetValue(null, component.allowedOutside);
-			BuilderFixer._allowedOnConstructables.SetValue(null, component.allowedOnConstructables);
-			BuilderFixer._allowedUnderwater.SetValue(null, component.allowedUnderwater);
-			BuilderFixer._rotationEnabled.SetValue(null, component.rotationEnabled);
-			BuilderFixer._rotatableBasePiece.SetValue(null, component2 != null && component2.rotatableBasePiece);
-			BuilderFixer._alignWithSurface.SetValue(null, component.alignWithSurface);
-			BuilderFixer._attachedToBase.SetValue(null, component.attachedToBase);
-			if (component2 != null)
-			{
-				GameObject model = UnityEngine.Object.Instantiate<GameObject>(gameObject).GetComponent<ConstructableBase>().model;
-				uGUI_BuilderMenuFixer.SelectedDocking = false;
-				GameObject gameObject2 = new GameObject("BaseConnectorLc");
-				gameObject2.transform.parent = model.transform;
-				gameObject2.transform.localPosition = Vector3.zero;
-				gameObject2.transform.localRotation = Quaternion.identity;
-				gameObject2.transform.localScale = Vector3.one;
-				BaseFixer.SetupCyclopsDockingHatchModel(model.transform, CyclopsHatchConnector.CyclopsDockingAnim.NONE);
-				BuilderFixer._ghostModel.SetValue(null, model);
-				((GameObject)BuilderFixer._ghostModel.GetValue(null)).GetComponent<BaseGhost>().SetupGhost();
-				BuilderFixer._ghostModelPosition.SetValue(null, Vector3.zero);
-				BuilderFixer._ghostModelRotation.SetValue(null, Quaternion.identity);
-				BuilderFixer._ghostModelScale.SetValue(null, Vector3.one);
-				BuilderFixer._renderers.SetValue(null, MaterialExtensions.AssignMaterial((GameObject)BuilderFixer._ghostModel.GetValue(null), (Material)BuilderFixer._ghostStructureMaterial.GetValue(null), true));
-				BuilderFixer._InitBounds.Invoke(null, new object[] { (GameObject)BuilderFixer._ghostModel.GetValue(null) });
-			}
-			else
-			{
-				BuilderFixer._ghostModel.SetValue(null, UnityEngine.Object.Instantiate<GameObject>(component.model));
-				((GameObject)BuilderFixer._ghostModel.GetValue(null)).SetActive(true);
-				Transform component3 = component.GetComponent<Transform>();
-				Transform component4 = component.model.GetComponent<Transform>();
-				Quaternion quaternion = Quaternion.Inverse(component3.rotation);
-				BuilderFixer._ghostModelPosition.SetValue(null, quaternion * (component4.position - component3.position));
-				BuilderFixer._ghostModelRotation.SetValue(null, quaternion * component4.rotation);
-				BuilderFixer._ghostModelScale.SetValue(null, component4.lossyScale);
-				Collider[] componentsInChildren = ((GameObject)BuilderFixer._ghostModel.GetValue(null)).GetComponentsInChildren<Collider>();
-				for (int i = 0; i < componentsInChildren.Length; i++)
-					UnityEngine.Object.Destroy(componentsInChildren[i]);
-				BuilderFixer._renderers.SetValue(null, MaterialExtensions.AssignMaterial((GameObject)BuilderFixer._ghostModel.GetValue(null), (Material)BuilderFixer._ghostStructureMaterial.GetValue(null), true));
-				string poweredPrefabName = CraftData.GetPoweredPrefabName((TechType)BuilderFixer._constructableTechType.GetValue(null));
-				if (!string.IsNullOrEmpty(poweredPrefabName))
-				{
-					CoroutineHost.StartCoroutine((IEnumerator)BuilderFixer._CreatePowerPreviewAsync.Invoke(null, new object[]
-					{
-						(GameObject)BuilderFixer._ghostModel.GetValue(null),
-						poweredPrefabName
-					}));
-				}
-				BuilderFixer._InitBounds.Invoke(null, new object[] { (GameObject)BuilderFixer._prefab.GetValue(null) });
-			}
-			__result = true;
-			return false;
-		}
+        {
+            if (BuilderFixer._ghostModel.GetValue(null) != null || !uGUI_BuilderMenuFixer.SelectedDocking)
+                return true;
+            BuilderFixer.BaseConnector = true;
+            GameObject gameObject = (GameObject)BuilderFixer._prefab.GetValue(null);
+            Constructable component = gameObject.GetComponent<Constructable>();
+            ConstructableBase component2 = gameObject.GetComponent<ConstructableBase>();
+            BuilderFixer._constructableTechType.SetValue(null, component.techType);
+            BuilderFixer._placeMinDistance.SetValue(null, component.placeMinDistance);
+            BuilderFixer._placeMaxDistance.SetValue(null, component.placeMaxDistance);
+            BuilderFixer._placeDefaultDistance.SetValue(null, component.placeDefaultDistance);
+            BuilderFixer._allowedSurfaceTypes.SetValue(null, component.allowedSurfaceTypes);
+            BuilderFixer._forceUpright.SetValue(null, component.forceUpright);
+            BuilderFixer._allowedInSub.SetValue(null, component.allowedInSub);
+            BuilderFixer._allowedInBase.SetValue(null, component.allowedInBase);
+            BuilderFixer._allowedOutside.SetValue(null, component.allowedOutside);
+            BuilderFixer._allowedOnConstructables.SetValue(null, component.allowedOnConstructables);
+            BuilderFixer._allowedUnderwater.SetValue(null, component.allowedUnderwater);
+            BuilderFixer._rotationEnabled.SetValue(null, component.rotationEnabled);
+            BuilderFixer._rotatableBasePiece.SetValue(null, component2 != null && component2.rotatableBasePiece);
+            BuilderFixer._alignWithSurface.SetValue(null, component.alignWithSurface);
+            BuilderFixer._attachedToBase.SetValue(null, component.attachedToBase);
+            if (component2 != null)
+            {
+                GameObject model = UnityEngine.Object.Instantiate<GameObject>(gameObject).GetComponent<ConstructableBase>().model;
+                uGUI_BuilderMenuFixer.SelectedDocking = false;
+                GameObject gameObject2 = new GameObject("BaseConnectorLc");
+                gameObject2.transform.parent = model.transform;
+                gameObject2.transform.localPosition = Vector3.zero;
+                gameObject2.transform.localRotation = Quaternion.identity;
+                gameObject2.transform.localScale = Vector3.one;
+                BaseFixer.SetupCyclopsDockingHatchModel(model.transform, CyclopsHatchConnector.CyclopsDockingAnim.NONE);
+                BuilderFixer._ghostModel.SetValue(null, model);
+                ((GameObject)BuilderFixer._ghostModel.GetValue(null)).GetComponent<BaseGhost>().SetupGhost();
+                BuilderFixer._ghostModelPosition.SetValue(null, Vector3.zero);
+                BuilderFixer._ghostModelRotation.SetValue(null, Quaternion.identity);
+                BuilderFixer._ghostModelScale.SetValue(null, Vector3.one);
+                BuilderFixer._renderers.SetValue(null, MaterialExtensions.AssignMaterial((GameObject)BuilderFixer._ghostModel.GetValue(null), (Material)BuilderFixer._ghostStructureMaterial.GetValue(null), true));
+                BuilderFixer._InitBounds.Invoke(null, new object[] { (GameObject)BuilderFixer._ghostModel.GetValue(null) });
+            }
+            else
+            {
+                BuilderFixer._ghostModel.SetValue(null, UnityEngine.Object.Instantiate<GameObject>(component.model));
+                ((GameObject)BuilderFixer._ghostModel.GetValue(null)).SetActive(true);
+                Transform component3 = component.GetComponent<Transform>();
+                Transform component4 = component.model.GetComponent<Transform>();
+                Quaternion quaternion = Quaternion.Inverse(component3.rotation);
+                BuilderFixer._ghostModelPosition.SetValue(null, quaternion * (component4.position - component3.position));
+                BuilderFixer._ghostModelRotation.SetValue(null, quaternion * component4.rotation);
+                BuilderFixer._ghostModelScale.SetValue(null, component4.lossyScale);
+                Collider[] componentsInChildren = ((GameObject)BuilderFixer._ghostModel.GetValue(null)).GetComponentsInChildren<Collider>();
+                for (int i = 0; i < componentsInChildren.Length; i++)
+                    UnityEngine.Object.Destroy(componentsInChildren[i]);
+                BuilderFixer._renderers.SetValue(null, MaterialExtensions.AssignMaterial((GameObject)BuilderFixer._ghostModel.GetValue(null), (Material)BuilderFixer._ghostStructureMaterial.GetValue(null), true));
+                string poweredPrefabName = TechData.GetPoweredPrefabName((TechType)BuilderFixer._constructableTechType.GetValue(null));
+                if (!string.IsNullOrEmpty(poweredPrefabName))
+                {
+                    CoroutineHost.StartCoroutine((IEnumerator)BuilderFixer._CreatePowerPreviewAsync.Invoke(null, new object[]
+                    {
+                        (GameObject)BuilderFixer._ghostModel.GetValue(null),
+                        poweredPrefabName
+                    }));
+                }
+                BuilderFixer._InitBounds.Invoke(null, new object[] { (GameObject)BuilderFixer._prefab.GetValue(null) });
+            }
+            __result = true;
+            return false;
+        }
 
-		public static void End_Postfix()
-		{
-			if (BuilderFixer.BaseConnector)
-				BuilderFixer.BaseConnector = false;
-		}
-	}
+        public static void End_Postfix()
+        {
+            if (BuilderFixer.BaseConnector)
+                BuilderFixer.BaseConnector = false;
+        }
+    }
 }
