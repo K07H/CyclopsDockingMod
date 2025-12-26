@@ -330,7 +330,9 @@ namespace CyclopsDockingMod.Routing
             if (allEngineChangeState != null && allEngineChangeState.Length > 0)
                 foreach (var engineChangeState in allEngineChangeState)
                     if (engineChangeState != null)
-						engineChangeState.mouseHover = false;
+                    {
+						// engineChangeState.mouseHover = false;
+                    }
         }
 
 		internal static void StopPlayingRoute(string pid, Transform cyclopsHud = null, bool reachedEnd = true, bool endsOnNothing = false)
