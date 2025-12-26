@@ -114,15 +114,15 @@ namespace CyclopsDockingMod.Fixers
 				for (int i = 0; i < componentsInChildren.Length; i++)
 					UnityEngine.Object.Destroy(componentsInChildren[i]);
 				BuilderFixer._renderers.SetValue(null, MaterialExtensions.AssignMaterial((GameObject)BuilderFixer._ghostModel.GetValue(null), (Material)BuilderFixer._ghostStructureMaterial.GetValue(null), true));
-				string poweredPrefabName = CraftData.GetPoweredPrefabName((TechType)BuilderFixer._constructableTechType.GetValue(null));
-				if (!string.IsNullOrEmpty(poweredPrefabName))
-				{
-					CoroutineHost.StartCoroutine((IEnumerator)BuilderFixer._CreatePowerPreviewAsync.Invoke(null, new object[]
-					{
-						(GameObject)BuilderFixer._ghostModel.GetValue(null),
-						poweredPrefabName
-					}));
-				}
+				// string poweredPrefabName = CraftData.GetPoweredPrefabName((TechType)BuilderFixer._constructableTechType.GetValue(null));
+				// if (!string.IsNullOrEmpty(poweredPrefabName))
+				// {
+				// 	CoroutineHost.StartCoroutine((IEnumerator)BuilderFixer._CreatePowerPreviewAsync.Invoke(null, new object[]
+				// 	{
+				// 		(GameObject)BuilderFixer._ghostModel.GetValue(null),
+				// 		poweredPrefabName
+				// 	}));
+				// }
 				BuilderFixer._InitBounds.Invoke(null, new object[] { (GameObject)BuilderFixer._prefab.GetValue(null) });
 			}
 			__result = true;

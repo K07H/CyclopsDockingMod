@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 using SMLHelper.V2.Crafting;
 using SMLHelper.V2.Handlers;
 #endif
-using Ingredient = CraftData.Ingredient;
+// using Ingredient = CraftData.Ingredient;
 using UnityEngine;
 
 namespace CyclopsDockingMod
@@ -69,13 +69,20 @@ namespace CyclopsDockingMod
 			this.IsHabitatBuilder = true;
 #if SUBNAUTICA_NAUTI
             base.Recipe = new RecipeData
+            {
+                craftAmount = 1
+            };
+            foreach (var ingredient in this.SortIngredients())
+            {
+                base.Recipe.Ingredients.Add(ingredient);
+            }
 #else
             base.Recipe = new TechData
-#endif
 			{
 				craftAmount = 1,
 				Ingredients = this.SortIngredients()
 			};
+#endif
 		}
 
 		private List<Ingredient> SortIngredients()

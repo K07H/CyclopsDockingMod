@@ -31,7 +31,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugNauti|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
@@ -42,7 +43,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugLegacy|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
@@ -53,7 +55,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>none</DebugType>
@@ -63,7 +66,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>2</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseNauti|AnyCPU'">
     <DebugType>none</DebugType>
@@ -73,7 +77,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>2</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseLegacy|AnyCPU'">
     <DebugType>none</DebugType>
@@ -83,71 +88,72 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>2</WarningLevel>
     <SubnauticaDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica</SubnauticaDir>
-    <Dependencies>$(SubnauticaDir)\Subnautica_Data\Managed</Dependencies>
+    <!-- Linux path for reference: /mnt/nvme_storage/SteamLibrary/steamapps/common/Subnautica -->
+    <Dependencies>$(SubnauticaDir)/Subnautica_Data/Managed</Dependencies>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BepInEx">
-      <HintPath>$(SubnauticaDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <HintPath>$(SubnauticaDir)/BepInEx/core/BepInEx.dll</HintPath>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>$(SubnauticaDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <HintPath>$(SubnauticaDir)/BepInEx/core/0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(Dependencies)\publicized_assemblies\Assembly-CSharp_publicized.dll</HintPath>
-      <!--<HintPath>$(Dependencies)\Assembly-CSharp.dll</HintPath>-->
+      <!--<HintPath>$(Dependencies)\publicized_assemblies\Assembly-CSharp_publicized.dll</HintPath>-->
+      <HintPath>$(Dependencies)/Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>$(Dependencies)\publicized_assemblies\Assembly-CSharp-firstpass_publicized.dll</HintPath>
-      <!--<HintPath>$(Dependencies)\Assembly-CSharp-firstpass.dll</HintPath>-->
+      <!--<HintPath>$(Dependencies)\publicized_assemblies\Assembly-CSharp-firstpass_publicized.dll</HintPath>-->
+      <HintPath>$(Dependencies)/Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="SMLHelper" Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'DebugLegacy' or '$(Configuration)' == 'Release' or '$(Configuration)' == 'ReleaseLegacy'">
-      <HintPath>$(SubnauticaDir)\BepInEx\plugins\Modding Helper\SMLHelper.dll</HintPath>
+      <HintPath>$(SubnauticaDir)/BepInEx/plugins/Modding Helper/SMLHelper.dll</HintPath>
     </Reference>
     <Reference Include="Nautilus" Condition="'$(Configuration)' == 'DebugNauti' or '$(Configuration)' == 'ReleaseNauti'">
-      <HintPath>$(SubnauticaDir)\BepInEx\plugins\Nautilus\Nautilus.dll</HintPath>
+      <HintPath>$(SubnauticaDir)/BepInEx/plugins/Nautilus-1262-1-0-0-pre-34-1735432432/Nautilus/Nautilus.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Addressables" Condition="'$(Configuration)' == 'DebugNauti' or '$(Configuration)' == 'ReleaseNauti'">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\Unity.Addressables.dll</HintPath>
+      <HintPath>$(Dependencies)/Unity.Addressables.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>$(Dependencies)\UnityEngine.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\UnityEngine.AnimationModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.AnimationModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>$(Dependencies)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.AssetBundleModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(Dependencies)\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(Dependencies)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.InputLegacyModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(Dependencies)\UnityEngine.PhysicsModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.PhysicsModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.TextRenderingModule.dll</HintPath>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>$(Dependencies)/Unity.TextMeshPro.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.UI.dll</HintPath>
     </Reference>
     <Reference Include="Unity.ResourceManager">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\Unity.ResourceManager.dll</HintPath>
+      <HintPath>$(Dependencies)/Unity.ResourceManager.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(Dependencies)\UnityEngine.IMGUIModule.dll</HintPath>
+      <HintPath>$(Dependencies)/UnityEngine.IMGUIModule.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -191,6 +197,7 @@
     <Compile Include="IBaseItem.cs" />
     <Compile Include="JsonWriter.cs" />
     <Compile Include="Logger.cs" />
+    <Compile Include="Polyfills.cs" />
     <Compile Include="Routing\AutoPilot.cs" />
     <Compile Include="Routing\MyInputField.cs" />
     <Compile Include="Routing\Route.cs" />
@@ -198,7 +205,4 @@
     <Compile Include="StylesHelper.cs" />
     <Compile Include="UI\CyclopsDockingModUI.cs" />
   </ItemGroup>
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy /Y /I &quot;$(TargetPath)&quot; &quot;C:\Program Files (x86)\Steam\steamapps\common\Subnautica\BepInEx\plugins\CyclopsDockingMod\&quot;" />
-  </Target>
 </Project>
